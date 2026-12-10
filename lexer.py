@@ -174,9 +174,12 @@ class Lexer:
                 line_start = start_pos + len(value)
                 continue
 
-            if not self.include_comments and kind in ["SINGLE_LINE_COMMENT", "MULTI_LINE_COMMENT"]:
+            if not self.include_comments and kind in [
+                "SINGLE_LINE_COMMENT",
+                "MULTI_LINE_COMMENT",
+            ]:
                 continue
-            
+
             if kind in ["MULTI_LINE_COMMENT", "STRING"]:
                 lines_in_token = value.count("\n")
                 tokens.append(Token(kind, value, line_num, column))

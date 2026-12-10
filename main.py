@@ -15,7 +15,9 @@ def load_samples():
 
 
 # Page config
-st.set_page_config(page_title="Worm Code Tokenizer", page_icon="./images/W.png", layout="wide")
+st.set_page_config(
+    page_title="Worm Code Tokenizer", page_icon="./images/W.png", layout="wide"
+)
 
 # Header
 st.logo("./images/W.png")
@@ -47,7 +49,7 @@ with left_col:
             preset_buttons_columns = st.columns(len(samples))
             for i, (name, code) in enumerate(sorted(samples.items())):
                 with preset_buttons_columns[i]:
-                    if st.button(name, use_container_width=True):
+                    if st.button(name, width="stretch"):
                         st.session_state.code_content = code
         else:
             st.warning("No sample files found in the samples directory")
@@ -96,7 +98,7 @@ with left_col:
                         "Value": st.column_config.TextColumn("Lexeme", width="medium"),
                     },
                     hide_index=True,
-                    use_container_width=True,
+                    width="stretch",
                 )
             else:
                 st.info("No tokens found in the input code.")
